@@ -1,29 +1,19 @@
 {
   "persons": [
     {
-      "name": "Arto Hellas",
-      "number": "040-123456",
+      "name": "kunde",
+      "number": "333333",
       "id": "1"
     },
     {
-      "name": "ayush",
-      "number": "898093093",
-      "id": "Wo4MCA6XWV4"
+      "name": "Jack",
+      "number": "56737828",
+      "id": "zgQSiUOL8uM"
     },
     {
-      "name": "",
-      "number": "",
-      "id": "djNVvOTJ_8A"
-    },
-    {
-      "name": "joker",
-      "number": "",
-      "id": "Sp03y9Whmfc"
-    },
-    {
-      "name": "joker",
-      "number": "88",
-      "id": "ruSHR3zSdP8"
+      "name": "Jonnie",
+      "number": "234567",
+      "id": "dwEP8uEmHek"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

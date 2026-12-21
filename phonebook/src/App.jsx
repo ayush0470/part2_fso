@@ -28,11 +28,24 @@ const Person = ({ person, deletePerson }) => {
   )
 }
 
+const Notification = ({ message, messageType }) => {
+  if (message === null) {
+    return null
+  }
+  return (
+    <div className={messageType}>
+      {message}
+    </div>
+  )
+}
+
 const App = () => {
   const [persons, setPersons] = useState([])
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filterName, setFilterName] = useState('')
+  const [message, setMessage] = useState(null)
+  const [messageType, setMessageType] = useState('success')
 
   const namesToShow = filterName === ''
     ? persons
@@ -58,26 +71,46 @@ const App = () => {
 
   const addPerson = (event) => {
     event.preventDefault()
-    const nameAlreadyExists = persons.some(person => person.name === newName)
+    const nameAlreadyExists = persons.some(person => person.name.toLowerCase() === newName.toLowerCase())
     const nameObject = {
       name: newName,
       number: newNumber
     }
     if (nameAlreadyExists) {
       if (window.confirm(`${newName} is already added to phonebook, replace the old number with a new one?`)) {
-        const person_id = persons.find((person) => person.name === newName).id
+        const person_id = persons.find((person) => person.name.toLowerCase() === newName.toLowerCase()).id
         personService.update(person_id, nameObject)
           .then(returnedPerson => {
-            console.log(returnedPerson)
             setPersons(persons.map(person => person.id === person_id ? returnedPerson : person))
+            setMessage(`Number updated for ${returnedPerson.name}. New number : ${returnedPerson.number}`)
+            setMessageType('success')
+            setTimeout(() => {
+              setMessage(null)
+            }, 5000)
             setNewName('')
             setNewNumber('')
+          })
+          .catch(error =>{
+            setMessage(`Information of ${newName} has already been removed from server`)
+            setMessageType('error')
+            setPersons(persons.filter(person => person.name != newName))
+            setNewName('')
+            setNewNumber('')
+            setTimeout(() => {
+              setMessage(null)
+              setMessageType('success')
+            },5000)
           })
         return
       }
     }
     personService.create(nameObject).then(returnedPerson => {
       setPersons(persons.concat(returnedPerson))
+      setMessage(`Added ${returnedPerson.name}`)
+      setMessageType('success')
+      setTimeout(() => {
+        setMessage(null)
+      }, 5000)
       setNewName('')
       setNewNumber('')
     })
@@ -96,6 +129,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={message} messageType={messageType}/>
       <Filter value={filterName} onChange={handleFilterChange} />
       <h3>add a new</h3>
       <PersonForm addPerson={addPerson} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />

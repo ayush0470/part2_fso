@@ -1,0 +1,19 @@
+.success{
+    color: green;
+    padding: 10px;
+    font-size: 20px;
+    background-color: lightgray;
+    font-weight: 400;
+    border: 2px solid green;
+    margin-bottom: 10px;
+}
+
+.error{
+    color:red;
+    padding: 10px;
+    font-size: 20px;
+    background-color: lightgray;
+    font-weight: 400;
+    border: 2px solid red;
+    margin-bottom: 10px;
+}
